@@ -1,6 +1,5 @@
 # safety
 alias r='rm -ir'
-alias rem='rmtrash'
 
 # listing and grepping
 alias lgrep='ll | grep'
