@@ -38,6 +38,7 @@ alias locate='glocate'
 alias locip='ifconfig | grep "inet " | grep -v 127.0.0.1 | cut -d " " -f 2 | head -n 1'
 alias noderl='env NODE_NO_READLINE=1 rlwrap node'
 alias peon='~/.claude/hooks/peon-ping/peon.sh'
+alias rm='rm && echo "see also: trash"'
 alias rpass='</dev/urandom tr -dc A-Za-z0-9 | head -c 10'
 alias updatedb="export LC_ALL='C' && sudo gupdatedb"
 alias yqdebug="yq '.' -o json | yq -I2 -P" # parse and reformat yaml. usage: cat file.yaml | yqpipe
