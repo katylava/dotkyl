@@ -155,10 +155,10 @@ timeout = 10
 async = true
 
 [[entries]]
-description = "output style: blunt"
+description = "output style"
 read = '.outputStyle'
 set  = '.outputStyle = $value'
-value = "Blunt"
+value = "default"
 
 [[entries]]
 description = "attribution: keep co-author trailer, drop session URL"
