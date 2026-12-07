@@ -81,7 +81,7 @@ run = '''
 source ./setup/bin/apply-manifest.zsh
 check_line() { mise exec node -- npm ls -g --depth=0 "$1" >/dev/null 2>&1 }
 install_line() {
-  mise exec node -- npm install -g --silent "$@" \
+  mise exec node -- npm install -g --loglevel=error "$@" \
     && for pkg in "$@"; do print -r -- "✅ npm $pkg installed"; done
 }
 post_install() { mise reshim }
@@ -101,12 +101,17 @@ check_line() {
   claude plugin list 2>/dev/null | ag " $plugin@$marketplace$" >/dev/null
 }
 install_line() {
+  local rc=0
   for line in "$@"; do
     read -r source plugin marketplace _ <<<"$line"
     claude plugin marketplace add "$source" >/dev/null 2>&1
-    claude plugin install "$plugin@$marketplace" >/dev/null \
-      && print -r -- "✅ plugin $plugin@$marketplace installed"
+    if claude plugin install "$plugin@$marketplace" >/dev/null; then
+      print -r -- "✅ plugin $plugin@$marketplace installed"
+    else
+      rc=1
+    fi
   done
+  return $rc
 }
 apply_manifest ClaudePlugins claude-plugins
 '''

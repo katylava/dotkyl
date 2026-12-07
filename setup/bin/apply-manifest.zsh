@@ -18,21 +18,29 @@ apply_manifest() {
   files=("setup/manifests/$stem.shared")
   [[ -n $DOTKYL_HOST ]] && files+=("setup/manifests/$stem.$DOTKYL_HOST")
 
-  local f line
+  local f line failed=0
   for f in "${files[@]}"; do
     [[ -f $f ]] || continue
 
-    install_file "$f"
+    install_file "$f" || failed=1
 
     local -a missing_lines=()
     while IFS= read -r line || [[ -n $line ]]; do
       [[ -z $line || $line == \#* ]] && continue
       check_line "$line" || missing_lines+=$line
     done < $f
-    (( ${#missing_lines} )) && install_line "${missing_lines[@]}"
+    if (( ${#missing_lines} )); then
+      install_line "${missing_lines[@]}" || failed=1
+    fi
   done
 
-  post_install
+  post_install || failed=1
+
+  # Keep the outdated marker on failure so the reminder keeps showing.
+  if (( failed )); then
+    print -r -- "❌ failed"
+    return 1
+  fi
   rm -f ".${marker}-outdated"
   print -r -- "✅ done"
 }
