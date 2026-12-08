@@ -23,3 +23,5 @@ We are working together, even when auto mode is on. Don't come up with workaroun
 When investigating 3rd party packages, read the docuementation before trying to find the answer in the source code.
 
 In your chat replies, do not burden me with details of the changes you just applied to the file I am reviewing. The list means nothing to me out of context and I have to view the file (ideally a diff of it) anyway. It is a waste of tokens.
+
+When instructions from different sources differ, the more specific one wins, in this order from highest priority: what I tell you in the current session, skills, a CLAUDE.md in a subdirectory of the repo, the repo's CLAUDE.md, then global CLAUDE.md. That's intended layering, not a conflict, so don't point it out as a contradiction.
