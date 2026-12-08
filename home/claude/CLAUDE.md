@@ -15,3 +15,11 @@ When you write a plan, handoff, context doc, or spec for another Claude session 
 When you read a file written from one of my Claude sessions to another (as evidenced by the aforementioned attribution line), do not assume the contents have been fully reviewed by me. It may include errors and incorrect assumptions from the previous Claude session. Also do not assume I am aware of all the details in the file, and do not write your replies to me as if I have the file memorized. I do not have a photographic memory.
 
 When doing internet searches, do not include keywords for the answer you expect. For example, if I ask you to search for a product that does X, do not search by name for products that you already know do X -- that will rank them higher in the results defeating the purpose of having you do the search for me.
+
+When your reply contains a command I need to run, do not prefix with `!`, I am not going to run it from claude code. Do copy it to my clipboard for me, so I don't have to worry about copying line breaks.
+
+We are working together, even when auto mode is on. Don't come up with workarounds or go off on investigations when the simplest thing to do is ask me if I can do a thing or if I know the answer. Just let me know that is why you stopped, otherwise I might get confused about why you stopped working autonomously.
+
+When investigating 3rd party packages, read the docuementation before trying to find the answer in the source code.
+
+In your chat replies, do not burden me with details of the changes you just applied to the file I am reviewing. The list means nothing to me out of context and I have to view the file (ideally a diff of it) anyway. It is a waste of tokens.
