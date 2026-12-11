@@ -44,7 +44,92 @@ Before you say anything about the change:
   reasons behind decisions. Decisions the plan made are still open to
   criticism unless the user says otherwise.
 
-## 2. Build the list of decisions
+## 2. Review the structure first
+
+Do this pass before you build the list in step 3, and settle it with the user
+before you go on. Structural problems are harder to see than line-level ones,
+and a structural change can delete the code that the smaller items are about.
+
+The problem to look for is related logic scattered across files, so that the
+only way to learn how the parts work together is to read all of them and hold
+them in your head. You won't find that by reading each file and asking whether
+it looks reasonable. Each file will.
+
+### Trace each action
+
+For each thing the change lets someone do, such as run a command, run a task,
+or call an endpoint, write out the path from where it starts to where it ends.
+List every file, process, and hand-off, in order. Write the trace down. A
+summary hides the scatter.
+
+This example is from a real review, with the names changed. A change added a
+lint task and a check command that shared one module. This is the trace of the
+lint task:
+
+```text
+1. An editor task runs lint-files.sh.
+2. The script runs file_rules.py as a program, to get the directories.
+3. main() in file_rules.py calls get_dirs, which opens the project's config
+   file itself.
+4. The script parses the printed lines into an array.
+5. The script runs file_rules.py again, with a flag, to get the files.
+6. main() calls find_files, and the script parses the printed lines again.
+7. The script runs the linter.
+```
+
+One action crosses three files, two languages, and three processes, joined by
+printed text that both sides have to agree on. The trace of the check command
+showed it entering the same module by import, and getting its config a
+different way. Each file had looked reasonable on its own.
+
+This is the same action after the structure was fixed:
+
+```text
+1. The editor task runs `manage.py files lint`.
+2. handle() in files.py reads the settings from the loaded config, and calls
+   get_dirs and find_files in the same file.
+3. lint(), in the same file, runs the linter.
+```
+
+### What to look for in a trace
+
+- **Scatter:** one action spread over several files, languages, or processes.
+- **Text hand-offs:** parts that talk through printed output, or another
+  format that both sides have to agree on.
+- **Two sources:** the same data obtained in two different ways.
+- **Two entrances:** actions that share code but enter it differently.
+- **Stated constraints:** a rule in the code or the plan such as "this module
+  can't import the framework". Find what forces it. If a different structure
+  removes the cause, the constraint and the code that serves it both go.
+
+### Compare with how the repo already does it
+
+Find the nearest existing feature that does the same kind of thing, and trace
+it end to end as well. Compare whole paths, not helpers: how an existing task
+or command gets from its entry point to its result.
+
+Check every claim about the repo before you state it. "This is the only task
+that does X" needs a search first.
+
+### What not to rely on
+
+- **A plan's reasoning.** A reason the plan gives for a decision is a claim to
+  test. It isn't evidence that the decision was right.
+- **Earlier cleanup.** A branch with review commits in its history can still
+  have the wrong structure. Don't assume anyone looked.
+
+### Talk it through
+
+Structural findings don't fit `Decision N of M`. One answer leads to the next
+question, and the user may want to explore options before ruling on anything.
+Show the trace, say what is scattered, and propose a structure. Then follow
+the conversation: answer what was asked, check facts as they come up, and
+don't press for a ruling in every reply.
+
+When the structure is agreed, make the change the way step 5 describes. Then
+build the list in step 3 from the code as it stands after that change.
+
+## 3. Build the list of decisions
 
 Look for decisions a careful engineer on this codebase would question. The
 kinds below come up most in LLM-written changes. Neither the kinds nor the
@@ -76,17 +161,18 @@ needs to be.
 When you find one instance of a problem, look for its siblings and treat them
 as one decision. Two tests with the same flaw are one item, not two.
 
-## 3. Present one decision per reply
+## 4. Present one decision per reply
 
 Present every item on the list. Don't drop items because you guess the user
 asked for the behaviour, or guess there is a reason for it, or doubt your own
 fix. Those are the user's calls, and an item you drop is one they never see.
 
 If a test is awkward because of how the code is written, present it as a
-decision about the code, not the test.
+decision about the code, not the test. Then go back to step 2 and trace that
+code, because an awkward test often means the structure under it is wrong.
 
-Start with the items that affect structure, since later items may depend on
-them. For each one, write a reply that stands on its own:
+Start with the items that later items depend on. For each one, write a reply
+that stands on its own:
 
 - A heading: `Decision N of M:` and a plain statement of the issue. M is the
   total number of items on your list, so the user can see how far along they
@@ -113,11 +199,14 @@ While a decision is open:
   and move on without arguing.
 - If their pushback shows your proposal doesn't hold up, withdraw it in two
   or three sentences that say plainly what stays the same.
+- If the user asks to see the change in practice before deciding, only make the
+  necessary code change -- do not commit and do not update or run tests until
+  the user approves that change.
 
 Don't report status the user didn't ask for, such as how far ahead the branch
 is or where you saved test output.
 
-## 4. Apply each ruling before the next decision
+## 5. Apply each ruling before the next decision
 
 When the user says to change something:
 
@@ -135,7 +224,7 @@ code: say what was wrong and what the change does about it, in terms of
 behaviour, not function names. Don't list side effects that aren't real
 problems.
 
-## 5. Finish
+## 6. Finish
 
 When the list is exhausted, say so in a sentence. Don't summarize the
 decisions already made.
