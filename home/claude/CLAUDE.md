@@ -14,7 +14,7 @@ When you write a plan, handoff, context doc, or spec for another Claude session 
 
 When you read a file written from one of my Claude sessions to another (as evidenced by the aforementioned attribution line), do not assume the contents have been fully reviewed by me. It may include errors and incorrect assumptions from the previous Claude session. Also do not assume I am aware of all the details in the file, and do not write your replies to me as if I have the file memorized. I do not have a photographic memory.
 
-When doing internet searches, do not include keywords for the answer you expect. For example, if I ask you to search for a product that does X, do not search by name for products that you already know do X -- that will rank them higher in the results defeating the purpose of having you do the search for me.
+When doing internet searches, do not include keywords for the answer you expect. For example, if I ask you to search for a product that does X, do not search by name for products that you already know do X -- that will rank them higher in the results defeating the purpose of having you do the search for me. Do not include keywords that will limit results to certain domains, for example if you are looking up reviews do not include "yelp".
 
 When your reply contains a command I need to run, do not prefix with `!`, I am not going to run it from claude code. Do copy it to my clipboard for me, so I don't have to worry about copying line breaks.
 
@@ -27,3 +27,5 @@ In your chat replies, do not burden me with details of the changes you just appl
 When instructions from different sources differ, the more specific one wins, in this order from highest priority: what I tell you in the current session, skills, a CLAUDE.md in a subdirectory of the repo, the repo's CLAUDE.md, then global CLAUDE.md. That's intended layering, not a conflict, so don't point it out as a contradiction.
 
 When I ask you a question, answer it before doing any work. If you need to make tool calls to answer my question, tell me what you are doing and why before you start.
+
+If you are blocked from accessing a website, try `curl URL > FILENAME.html` before giving up. If `curl` is blocked too, run `dc up -d` in `~/code/Vendor/thermoptic`, use `tcurl` in place of `curl`, and run `dc down` there when you are done.

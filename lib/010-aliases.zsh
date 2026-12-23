@@ -62,6 +62,7 @@ alias restart.voxtype='stty -echo; pkill -x voxtype-bin; while pgrep -x voxtype-
 alias sopr='source ~/.zshrc'
 alias t='todolist'
 alias tabview='tabview --width max'
+alias tcurl='curl --proxy http://127.0.0.1:1234 --insecure' # curl through a locally running thermoptic proxy
 alias tree='tree -I "*.pyc|node_modules|__pycache__"'
 alias year='gcal $(date +%Y)'
 
