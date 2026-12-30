@@ -25,27 +25,28 @@ If it is not running, start it with `orb start`.
 ## 2. Start thermoptic
 
 ```
-cd ~/code/Vendor/thermoptic && dc up -d
+cd ~/code/Vendor/thermoptic && docker compose up -d
 ```
 
-`dc` is an alias for `docker compose`. The proxy may need a short time to be
-ready after the command returns.
+The proxy may need a short time to be ready after the command returns.
 
 ## 3. Fetch the page
 
-Use `tcurl` exactly as you would use `curl`. It is an alias that sends the
-request through the proxy.
+Send the request through the proxy. `--insecure` is needed because thermoptic
+re-signs HTTPS responses with its own certificate.
 
 ```
-tcurl URL > FILENAME.html
+curl --proxy http://127.0.0.1:1234 --insecure URL > FILENAME.html
 ```
 
-## 4. Stop thermoptic
+If the page is still blocked, tell the user.
 
-Do this when you are done, even if the fetch failed:
+## 4. Remind the user that thermoptic is running
+
+Leave thermoptic running, since you may need to make more requests. When you
+finish the task, even if the fetch failed, remind the user that it is still
+running and ask if they want you to stop it. Only if they say yes, run:
 
 ```
-cd ~/code/Vendor/thermoptic && dc down
+cd ~/code/Vendor/thermoptic && docker compose down
 ```
-
-If the page was still blocked, tell the user.
