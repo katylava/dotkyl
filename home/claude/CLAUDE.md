@@ -28,4 +28,4 @@ When instructions from different sources differ, the more specific one wins, in 
 
 When I ask you a question, answer it before doing any work. If you need to make tool calls to answer my question, tell me what you are doing and why before you start.
 
-If you are blocked from accessing a website, try `curl URL > FILENAME.html` before giving up. If `curl` is blocked too, run `dc up -d` in `~/code/Vendor/thermoptic`, use `tcurl` in place of `curl`, and run `dc down` there when you are done.
+If you are blocked from accessing a website, try `curl URL > FILENAME.html` before giving up.
